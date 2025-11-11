@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { ShoppingCart, Search, Menu, X } from 'lucide-react';
+import { NavLink, Link } from 'react-router-dom';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const linkBase = "text-gray-700 font-semibold transition-all duration-200 relative group";
+  const active = "text-green-700";
 
   return (
     <header className="bg-white/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-100">
@@ -16,8 +20,8 @@ export default function Header() {
             </span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-green-600 transition-colors duration-200 font-medium">Help</a>
-            <a href="#" className="hover:text-green-600 transition-colors duration-200 font-medium">Contact</a>
+            <Link to="/about" className="hover:text-green-600 transition-colors duration-200 font-medium">Help</Link>
+            <Link to="/about" className="hover:text-green-600 transition-colors duration-200 font-medium">Contact</Link>
           </div>
         </div>
 
@@ -25,31 +29,23 @@ export default function Header() {
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
           <div className="flex items-center">
-            <h1 className="text-3xl font-extrabold gradient-text tracking-tight">NatureShop</h1>
+            <Link to="/" className="gradient-text text-3xl font-extrabold tracking-tight">NatureShop</Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-gray-700 hover:text-green-600 font-semibold transition-all duration-200 relative group">
-              Products
+            <NavLink to="/shop" className={({isActive}) => `${linkBase} ${isActive ? active : ''}`}>
+              Shop
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#" className="text-gray-700 hover:text-green-600 font-semibold transition-all duration-200 relative group">
-              Vitamins
+            </NavLink>
+            <NavLink to="/" className={({isActive}) => `${linkBase} ${isActive ? active : ''}`} end>
+              Home
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#" className="text-gray-700 hover:text-green-600 font-semibold transition-all duration-200 relative group">
-              Herbs
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#" className="text-gray-700 hover:text-green-600 font-semibold transition-all duration-200 relative group">
-              Beauty
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#" className="text-gray-700 hover:text-green-600 font-semibold transition-all duration-200 relative group">
+            </NavLink>
+            <NavLink to="/about" className={({isActive}) => `${linkBase} ${isActive ? active : ''}`}>
               About
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 transition-all duration-200 group-hover:w-full"></span>
-            </a>
+            </NavLink>
           </nav>
 
           {/* Right Side Icons */}
@@ -76,21 +72,9 @@ export default function Header() {
         {isMenuOpen && (
           <nav className="md:hidden pb-4 border-t">
             <div className="flex flex-col gap-4 pt-4">
-              <a href="#" className="text-gray-700 hover:text-green-600 font-medium transition">
-                Products
-              </a>
-              <a href="#" className="text-gray-700 hover:text-green-600 font-medium transition">
-                Vitamins
-              </a>
-              <a href="#" className="text-gray-700 hover:text-green-600 font-medium transition">
-                Herbs
-              </a>
-              <a href="#" className="text-gray-700 hover:text-green-600 font-medium transition">
-                Beauty
-              </a>
-              <a href="#" className="text-gray-700 hover:text-green-600 font-medium transition">
-                About
-              </a>
+              <NavLink to="/shop" className={({isActive}) => `${linkBase} ${isActive ? active : ''}`}>Shop</NavLink>
+              <NavLink to="/" end className={({isActive}) => `${linkBase} ${isActive ? active : ''}`}>Home</NavLink>
+              <NavLink to="/about" className={({isActive}) => `${linkBase} ${isActive ? active : ''}`}>About</NavLink>
             </div>
           </nav>
         )}
